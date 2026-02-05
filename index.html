@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Attendance System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- jsPDF CDN -->
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <!-- Admin Photo -->
+<div style="text-align:center; margin-bottom:10px;">
+  <img id="adminPhoto" src="default.png" width="100" height="100" style="border-radius:50%; object-fit:cover;">
+  <br>
+  <input type="file" accept="image/*" onchange="uploadPhoto(event)">
+</div>
+
+<!-- Class Selection -->
+<select id="classSelect" class="search-bar">
+  <option value="">Select Class</option>
+  <option value="CSE-A">CSE-A</option>
+  <option value="CSE-B">CSE-B</option>
+  <option value="ECE">ECE</option>
+  <option value="ME">ME</option>
+</select>
+
+<button class="btn" onclick="saveToExcel()">Save to Excel</button>
+
+  <h1><u>ATTENDANCE SHEET</u></h1>
+  <h2><i></i></h2>
+  <h3>Smart Attendance System</h3>
+  <input type="text" id="searchInput" class="search-bar" placeholder="Search by name or roll" onkeyup="searchTable()">
+
+  <div class="top-inputs">
+    <input type="text" id="subjectInput" placeholder="Enter Subject">
+    <input type="text" id="teacherInput" placeholder="Enter Teacher Name">
+    <input type="text" id="branchInput" placeholder="Enter Branch">
+  </div>
+
+  <table id="attendanceTable">
+    <thead>
+      <tr>
+        <th>ROLL.NO</th>
+        <th>STUDENT'S NAME</th>
+        <th>REG.NO</th>
+        <th>PRESENT</th>
+        <th>REMOVE</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody">
+      <!-- Rows will be injected by JS -->
+    </tbody>
+    <h5>😎<u><i>•Designed by Ankit</i></u></h5>
+  </table>
+  <button class="btn" onclick="addStudent()">Add Student</button>
+  <button class="btn" onclick="downloadPresentPDF()">Download Present PDF</button>
+</div>
+<script src="script.js">
+  document.addEventListener('contextmenu',
+  (e)=>{
+    e.preventDefault()
+  
+  })
+  document.addEventListener("keydown", function(e) {
+  if (e.ctrlKey || e.keyCode === 123) { // 123 is F12
+    e.preventDefault();
+  }
+});
+</script>
+
+
+</body>
+</html>
